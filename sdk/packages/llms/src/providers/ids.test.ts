@@ -189,6 +189,30 @@ describe("provider-ids", () => {
 		});
 	});
 
+	it("registers Venice as an OpenAI-compatible built-in provider", async () => {
+		expect(BUILT_IN_PROVIDER_IDS).toContain("venice");
+
+		await expect(getProvider("venice")).resolves.toMatchObject({
+			id: "venice",
+			name: "Venice",
+			baseUrl: "https://api.venice.ai/api/v1",
+			defaultModelId: "zai-org-glm-5-2",
+			client: "openai-compatible",
+		});
+
+		await expect(getModelsForProvider("venice")).resolves.toHaveProperty(
+			"zai-org-glm-5-2",
+		);
+
+		const registration = BUILTIN_PROVIDER_REGISTRATIONS.find(
+			(item) => item.manifest.id === "venice",
+		);
+		expect(registration).toBeDefined();
+		await expect(registration?.loadProvider()).resolves.toMatchObject({
+			createProvider: createOpenAICompatibleProvider,
+		});
+	});
+
 	it("registers Z.AI Coding Plan with an accessible coding-plan default", async () => {
 		await expect(getProvider("zai-coding-plan")).resolves.toMatchObject({
 			id: "zai-coding-plan",

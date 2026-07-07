@@ -92,6 +92,13 @@ const GENERIC_PROVIDER_PRESENTATION_OVERRIDES: Record<string, GenericProviderPre
 	"vercel-ai-gateway": {
 		signupUrl: "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai",
 	},
+	venice: {
+		signupUrl: "https://venice.ai/settings/api",
+		baseUrlField: {
+			label: "Base URL",
+			placeholder: "https://api.venice.ai/api/v1",
+		},
+	},
 	v0: {},
 	wandb: {
 		signupUrl: "https://wandb.ai",
@@ -157,6 +164,7 @@ const FALLBACK_GENERIC_PROVIDER_NAMES = {
 	nousResearch: "NousResearch",
 	poolside: "Poolside",
 	together: "Together",
+	venice: "Venice",
 	v0: "Vercel v0",
 	wandb: "W&B",
 	xiaomi: "Xiaomi",

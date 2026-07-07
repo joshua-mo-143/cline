@@ -121,6 +121,24 @@ describe("providerSettingsRegistry", () => {
 		})
 	})
 
+	it("builds Venice settings through the generic registry", () => {
+		expect(
+			getGenericProviderSettings(
+				"venice",
+				listing({ id: "venice", name: "Venice", protocol: "openai-chat", allowsCustomModelIds: false }),
+			),
+		).toEqual({
+			allowsCustomIds: false,
+			baseUrlField: {
+				label: "Base URL",
+				placeholder: "https://api.venice.ai/api/v1",
+			},
+			providerId: "venice",
+			providerName: "Venice",
+			signupUrl: "https://venice.ai/settings/api",
+		})
+	})
+
 	it("allows future simple SDK providers to use the generic fallback", () => {
 		const futureProvider = listing({
 			allowsCustomModelIds: true,
@@ -175,6 +193,16 @@ describe("providerSettingsRegistry", () => {
 			providerId: "together",
 			providerName: "Together",
 			signupUrl: "https://api.together.ai/settings/api-keys",
+		})
+		expect(getFallbackGenericProviderSettings("venice")).toEqual({
+			allowsCustomIds: false,
+			baseUrlField: {
+				label: "Base URL",
+				placeholder: "https://api.venice.ai/api/v1",
+			},
+			providerId: "venice",
+			providerName: "Venice",
+			signupUrl: "https://venice.ai/settings/api",
 		})
 		expect(getFallbackGenericProviderSettings("zai-coding-plan")).toEqual({
 			allowsCustomIds: false,

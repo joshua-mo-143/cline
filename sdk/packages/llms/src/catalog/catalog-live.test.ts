@@ -316,6 +316,46 @@ describe("models-dev-catalog", () => {
 		);
 	});
 
+	it("maps Venice models.dev models to the Venice provider catalog", () => {
+		const providerModels = normalizeModelsDevProviderModels({
+			venice: {
+				models: {
+					"zai-org-glm-5-2": {
+						name: "GLM 5.2",
+						tool_call: true,
+						reasoning: true,
+						release_date: "2026-06-16",
+						limit: { context: 1_000_000, output: 131_072 },
+						family: "glm",
+					},
+					"venice-text-only": {
+						tool_call: false,
+					},
+				},
+			},
+		});
+
+		expect(providerModels.venice).toEqual({
+			"zai-org-glm-5-2": {
+				id: "zai-org-glm-5-2",
+				name: "GLM 5.2",
+				contextWindow: 1_000_000,
+				maxInputTokens: 1_000_000,
+				maxTokens: 131_072,
+				capabilities: ["tools", "reasoning"],
+				pricing: {
+					input: 0,
+					output: 0,
+					cacheRead: 0,
+					cacheWrite: 0,
+				},
+				status: undefined,
+				releaseDate: "2026-06-16",
+				family: "glm",
+			},
+		});
+	});
+
 	it("regenerates Codex catalog entries with input request limits", () => {
 		expect(
 			getGeneratedModelsForProvider("openai-native")["gpt-5.3-codex"]

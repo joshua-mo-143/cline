@@ -24,6 +24,20 @@ describe("resolveProviderConfig", () => {
 		expect(Object.keys(resolved?.knownModels ?? {}).length).toBeGreaterThan(0);
 	});
 
+	it("returns Venice defaults and bundled models", async () => {
+		const resolved = await resolveProviderConfig("venice");
+
+		expect(resolved?.baseUrl).toBe("https://api.venice.ai/api/v1");
+		expect(resolved?.modelId).toBe("zai-org-glm-5-2");
+		expect(resolved?.capabilities).toEqual(
+			expect.arrayContaining(["tools", "reasoning"]),
+		);
+		expect(resolved?.knownModels?.["zai-org-glm-5-2"]).toMatchObject({
+			id: "zai-org-glm-5-2",
+			name: "GLM 5.2",
+		});
+	});
+
 	it("uses catalog aliases when loading live models", async () => {
 		vi.stubGlobal(
 			"fetch",

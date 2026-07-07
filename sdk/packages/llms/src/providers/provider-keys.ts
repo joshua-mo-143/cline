@@ -120,6 +120,7 @@ const PROVIDER_IDS_MAP: ReadonlyArray<{
 		modelsDevKey: "tencent-tokenhub",
 		generatedProviderId: "tencent-tokenhub",
 	},
+	{ modelsDevKey: "venice", generatedProviderId: "venice" },
 	{ modelsDevKey: "v0", generatedProviderId: "v0" },
 ];
 
